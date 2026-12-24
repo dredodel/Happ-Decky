@@ -1,0 +1,22 @@
+name: Publish Happ Decky 0.3.2 beta
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/beta.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'dredodel/Happ-Decky' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify and publish tested ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          file=HappDecky-0.3.2.zip
+          gh api "repos/$GITHUB_REPOSITORY/contents/releases/$file?ref=$GITHUB_SHA" --jq .content | base64 -d > "$file"
+          echo "f300b1dc380165f4231eb865fc8a3ece30ca05bc8b311a14239a590eca425cd3  $file" | sha256sum -c -
+          gh release create v0.3.2 "$file" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "Happ Decky 0.3.2 Beta" --notes "Установите HappDecky-0.3.2.zip без распаковки через Decky Loader. Требуется настроенный Happ. Подключение вручную, избранное и замер задержки текущего туннеля. Смена сервера может прервать связь со Steam. See README for setup and limitations."

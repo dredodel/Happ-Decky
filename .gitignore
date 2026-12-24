@@ -1,0 +1,10 @@
+node_modules/
+dist/
+tray.pyz
+__pycache__/
+*.py[cod]
+choices.json
+.env
+.env.*
+*.log
+.DS_Store
